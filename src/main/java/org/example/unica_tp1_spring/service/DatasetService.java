@@ -4,11 +4,12 @@ import org.example.unica_tp1_spring.export.IExportateur;
 import org.example.unica_tp1_spring.generation.MoteurGeneration;
 import org.example.unica_tp1_spring.model.Dataset;
 import org.example.unica_tp1_spring.model.ProjetDataset;
+import org.springframework.stereotype.Service;
 
+@Service // Annotation nécessaire pour l'injection dans le contrôleur
 public class DatasetService {
 
-    // 💡 Injection de dépendance (Spring) pour MoteurGeneration
-    private MoteurGeneration generationEngine;
+    private final MoteurGeneration generationEngine; // Rendu final pour la bonne pratique
 
     // Constructeur pour l'injection
     public DatasetService(MoteurGeneration generationEngine) {
@@ -17,15 +18,16 @@ public class DatasetService {
 
     // Fonctionnalité principale : Générer et exporter
     public void genererEtExporter(ProjetDataset projet, IExportateur exportateur, String cheminFichier) {
-        // 1. Génération
-        Dataset dataset = generationEngine.generer(projet); // SFD-G01
-
-        // 2. Exportation (utilise l'interface fournie)
-        exportateur.exporter(dataset, cheminFichier); // SFD-E01
+        Dataset dataset = generationEngine.generer(projet);
+        exportateur.exporter(dataset, cheminFichier);
     }
 
     // Autres méthodes de CRUD pour ProjetDataset (SFD-P02)
+    // 💡 CORRECTION : On retourne une instance valide de ProjetDataset avec le nom.
     public ProjetDataset creerProjet(String nom) {
-        return null;
+        // Dans le squelette, on crée et retourne simplement un objet pour éviter l'erreur.
+        ProjetDataset nouveauProjet = new ProjetDataset();
+        nouveauProjet.setNom(nom);
+        return nouveauProjet;
     }
 }
