@@ -14,10 +14,10 @@ import lombok.NoArgsConstructor; // ⬅️ Constructeur par défaut
 
 import java.util.List;
 
-@Entity // ⬅️ Marque cette classe comme une table JPA
-@Data // ⬅️ Génère tous les accesseurs
-@NoArgsConstructor // ⬅️ Constructeur par défaut
-@AllArgsConstructor // ⬅️ Constructeur avec tous les arguments
+@Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Entite {
 
     @Id
@@ -27,23 +27,18 @@ public class Entite {
     private String nom;
     private int quantite; // Taille du dataset
 
-    // 1. Relation N-à-1 vers ProjetDataset (Clé étrangère ici)
-    // Chaque entité appartient à UN projetDataset.
-    @ManyToOne
-    private ProjetDataset projetMaitre; // ⬅️ Nom de l'objet ProjetDataset, utilisé dans 'mappedBy' de ProjetDataset
 
-    // 2. Relation 1-à-N vers Attribut
-    // Une entité contient plusieurs attributs.
+    @ManyToOne
+    private ProjetDataset projetMaitre;
+
     @OneToMany(mappedBy = "entiteMaitre", cascade = CascadeType.ALL)
     private List<Attribut> attributs;
 
-    // 3. Relation récursive optionnelle (composition ou agrégation)
-    // Si EntiteA est rattachée à EntiteB (sous-entité).
+
     @ManyToOne
     private Entite entiteMaitre;
 
-    // NOTE : Si l'attribut 'entiteMaitre' (relation de dépendance) n'est pas censé être stocké
-    // en DB mais est juste un pointeur logique lors de la génération, utilisez l'annotation @Transient.
-    // @Transient
-    // private Entite entiteMaitre;
+
+
+
 }

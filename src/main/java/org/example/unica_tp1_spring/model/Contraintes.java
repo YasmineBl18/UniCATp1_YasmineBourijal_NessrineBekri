@@ -11,25 +11,23 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
-@Entity // ⬅️ Marque cette classe comme une table JPA
-@Data // ⬅️ Génère Getter, Setter, ToString, etc.
-@NoArgsConstructor // ⬅️ Constructeur par défaut (ESSENTIEL)
-@AllArgsConstructor // ⬅️ Constructeur avec tous les arguments
+@Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Contraintes {
 
-    @Id // ⬅️ Clé primaire de la table Contraintes
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private Double min;
     private Double max;
-    private String distribution; // Ex: "Normal", "Uniforme"
+    private String distribution;
     private Double moyenne;
 
-    // Pour les valeurs possibles (type ENUM). @ElementCollection crée une table séparée
-    // pour stocker les éléments de cette liste.
+
     @ElementCollection
     private List<String> valeursEnum;
 
-    // ... autres paramètres de distribution ou de source externe
 }

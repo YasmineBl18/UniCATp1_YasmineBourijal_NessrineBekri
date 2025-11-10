@@ -12,23 +12,20 @@ import lombok.NoArgsConstructor; // Import Lombok (Constructeur par défaut)
 
 import java.util.List;
 
-@Entity // ⬅️ Marque la classe comme une table JPA (pour la persistance du schéma)
-@Data // ⬅️ Remplace tous les Getters, Setters, ToString, et EqualsAndHashCode
-@NoArgsConstructor // ⬅️ Remplace le constructeur public ProjetDataset() (ESSENTIEL pour Spring/JPA)
-@AllArgsConstructor // ⬅️ Ajoute un constructeur avec tous les arguments
+@Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class ProjetDataset {
 
-    @Id // ⬅️ Marque l'attribut comme clé primaire
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // Spécifie que la DB génère l'ID
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Le Contrôleur utilise cette propriété via le Getter généré par @Data : projet.getNom()
     private String nom;
 
-    // Relation 1-à-N : Un projet contient plusieurs Entités
-    // CascadeType.ALL signifie que si le projet est supprimé, ses entités le sont aussi.
+
     @OneToMany(mappedBy = "projetMaitre", cascade = CascadeType.ALL)
     private List<Entite> entites;
 
-    // Tous les constructeurs, getters et setters manuels ont été supprimés et sont gérés par Lombok.
 }
